@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+</head>
+<body>
+    <ul class="navbar">
+        <li><h2> Welcome {{request.user.first_name}} </h2></li>
+        <li><a href="{% url 'logout' %}"> Logout </a></li>
+        <li><a href="{% url 'edit_profile' %}"> Edit Profile </a></li>
+        <li><a href="{% url 'add_movie' %}"> Add Movie </a></li>
+        <li>
+            <form method="get">
+                <input type="text" name="q" placeholder="Search Movie">
+                <button type="submit"> Search </button> 
+            </form>
+        </li>
+    </ul>
+
+    <p></p>
+
+    <div class="movie">
+        {% for movie in movies %}
+        <div>
+            <h3>{{ movie.title }} ({{movie.release_date.year}})</h3>
+
+            {% if movie.poster %}
+                <img src="{{ movie.poster.url }}" width="400" height="200" alt="{{ movie.title }}"><br>
+            {% else %}
+                <p><em>No poster available</em></p>
+            {% endif %}
+
+            <p><strong>Description:</strong> {{ movie.description }}</p>
+            <p><strong>Release Date:</strong> {{ movie.release_date }}</p>
+            <p><strong>Actors:</strong> {{ movie.actors }}</p>
+            <p><strong>Rating:</strong> {{ movie.rating }}</p>
+            <p><strong>Category:</strong> {{ movie.category }}</p>
+            <p><strong>Trailer:</strong> 
+                <a href="{{ movie.trailer_link }}" target="_blank">
+                    {{ movie.trailer_link }}
+                </a>
+            </p>
+
+            {% if request.user.is_superuser %}
+                <a href="{% url 'movie_update' movie.id %}">Update</a>
+                |
+                <a href="{% url 'delete_movie' movie.id %}">Delete</a>
+            {% endif %}
+            <hr>
+        </div>
+        {% empty %}
+        <p>No movies available</p>
+        {% endfor %}
+    </div>
+
+
+    <div>
+        {% if page_obj.has_previous %}
+            <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+
+        {% if page_obj.has_next %}
+            <a href="?q={{ query }}&page={{ page_obj.next_page_number }}">Next</a>
+        {% endif %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Movie </title>
+    <link rel="stylesheet" href="{% static 'add_movies.css' %}">
+</head>
+<body>
+    <div class="movie-container">
+        <h2> Add Movie </h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table>
+                <tr>
+                    <th><label>Movie: </label></th>
+                    <td>{{form.title}}</td>
+                </tr>
+                <tr>
+                    <th><label>Poster: </label></th>
+                    <td>{{form.poster}}</td>
+                </tr>
+                <tr>
+                    <th><label>Description: </label></th>
+                    <td>{{form.description}}</td>
+                </tr>
+                <tr>
+                    <th><label>Release Date: </label></th>
+                    <td>{{form.release_date}}</td>
+                </tr>
+                <tr>
+                    <th><label>Actors: </label></th>
+                    <td>{{form.actors}}</td>
+                </tr>
+                <tr>
+                    <th><label>Rating: </label></th>
+                    <td>{{form.rating}}</td>
+                </tr>
+                <tr>
+                    <th><label>Category: </label></th>
+                    <td>{{form.category}}</td>
+                </tr>
+                <tr>
+                    <th><label>Trailer Link: </label></th>
+                    <td>{{form.trailer_link}}</td>
+                </tr>
+            </table>
+            <button type="submit"> Add Movie </button>
+        </form>
+        <a href="{% url 'home' %}"> Back Home</a>
+    </div>
+</body>
+</html>

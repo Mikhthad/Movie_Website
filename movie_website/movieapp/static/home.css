@@ -1,0 +1,40 @@
+body{
+    background-color: black;
+}
+.navbar{
+    list-style-type:none;
+    padding: 0px;
+    margin: 0px;
+    overflow: hidden;
+    color: white;
+}
+.navbar li h2{
+    float: left;
+}
+.navbar li a{
+    float: right;
+}
+.navbar li a{
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 15px 16px;
+    text-decoration: none;
+
+}
+.navbar li a:hover{
+    background-color: aqua;
+}
+.navbar li form{
+    float: right;
+    display: block;
+    color: black;
+    padding: 15px 16px;
+    text-decoration: none;
+}
+
+.movie{
+    color: white;
+    text-align: center;
+}
+
